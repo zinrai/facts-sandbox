@@ -1,0 +1,8 @@
+---
+- hosts: facts_inventory
+  become: true
+  roles:
+    - apt_update
+    - ca-certificates
+    - facts-inventory_conf
+    - facts-inventory_enable

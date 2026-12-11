@@ -1,0 +1,7 @@
+---
+- name: Ensure curl is installed
+  ansible.builtin.apt:
+    name: curl
+    state: present
+  tags:
+    - curl

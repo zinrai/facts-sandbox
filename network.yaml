@@ -1,0 +1,16 @@
+# The bridge of the facts-sandbox, for github.com/zinrai/netshed
+#
+#   sudo netshed create -config network.yaml
+#   sudo netshed delete -config network.yaml
+#
+# facts0: the one network. The containers have static addresses on it, the
+#         guests get theirs from dhcp. masquerade gives outbound NAT,
+#         so that the containers and the guests reach apt and the releases
+#         Ansible installs from.
+
+networks:
+  - name: "facts0"
+    type: "bridge"
+    subnet: "10.0.40.0/24"
+    gateway: "10.0.40.1/24"
+    masquerade: true

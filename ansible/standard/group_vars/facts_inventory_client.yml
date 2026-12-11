@@ -1,0 +1,4 @@
+---
+# facts_inventory_client = what Ansible tells where facts-inventory is: the
+# hosts that send their records, and facts-ui.
+facts_inventory_url: "http://10.0.40.21:8080"

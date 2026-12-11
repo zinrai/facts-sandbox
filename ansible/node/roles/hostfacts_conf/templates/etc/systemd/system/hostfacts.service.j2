@@ -1,0 +1,23 @@
+[Unit]
+Description=Send the records of hostfacts to facts-inventory
+Documentation=https://github.com/zinrai/hostfacts
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# A limit, which a oneshot service has none of by itself: a run waiting on
+# a facts-inventory that does not answer would stay starting for good, and
+# the timer does not start what is starting.
+TimeoutStartSec=5min
+# As root, not a user made for the run: hostfacts reads the SMBIOS table,
+# which root alone may.
+StateDirectory=hostfacts
+# Two commands, not a shell: the file is whole before it is sent, as
+# -output replaces it in one rename, and a run that fails sends nothing.
+ExecStart=/usr/bin/hostfacts -output /var/lib/hostfacts/hostfacts.jsonl
+# The file of one producer a request, as facts-inventory's README says:
+# another producer's bad line does not hold this one back. --fail-with-body:
+# a refusal fails the unit, with what facts-inventory said of it in the
+# journal. It is of curl 7.76 and later.
+ExecStart=/usr/bin/curl --silent --show-error --fail-with-body --data-binary @/var/lib/hostfacts/hostfacts.jsonl {{ facts_inventory_url }}/api/records

@@ -1,0 +1,13 @@
+---
+# No pin: the repository has the newest Trivy alone. The one the files of
+# facts-trivy-sbom were checked with is in its README.
+#
+# update_cache here, not only in apt_update: that ran before the Trivy
+# repository was added.
+- name: Ensure trivy is installed
+  ansible.builtin.apt:
+    name: trivy
+    state: present
+    update_cache: true
+  tags:
+    - trivy

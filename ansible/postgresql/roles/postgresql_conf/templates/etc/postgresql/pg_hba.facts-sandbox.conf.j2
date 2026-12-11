@@ -1,0 +1,6 @@
+# TYPE  DATABASE  USER  ADDRESS  METHOD
+# postgres by the socket, for the roles and the databases to be made.
+local   all       postgres       peer
+{% for client in postgresql_conf.clients %}
+host    {{ facts_database.name }}  {{ facts_database.user }}  {{ client }}  scram-sha-256
+{% endfor %}

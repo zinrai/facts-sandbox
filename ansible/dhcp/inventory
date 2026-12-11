@@ -1,0 +1,5 @@
+[dhcp]
+dhcp ansible_host=10.0.40.2
+
+[dhcp:vars]
+ansible_user=root

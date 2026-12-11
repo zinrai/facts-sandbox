@@ -1,0 +1,14 @@
+---
+dnsmasq_conf:
+  network: "10.0.40.0"
+  router: "10.0.40.1"
+  # The guests, each by the MAC address imageboot-guest starts it with:
+  # they boot from one image, and this is what tells them apart. The name
+  # is what a guest takes as its hostname, and so the host of its records.
+  hosts:
+    - mac: "52:54:00:fa:c7:01"
+      address: "10.0.40.101"
+      name: "node-0"
+    - mac: "52:54:00:fa:c7:02"
+      address: "10.0.40.102"
+      name: "node-1"

@@ -1,0 +1,13 @@
+---
+# The unit of facts-ui's systemd/, with this deployment's flags.
+- name: Ensure facts-ui systemd unit is installed
+  ansible.builtin.template:
+    src: "etc/systemd/system/facts-ui.service.j2"
+    dest: "/etc/systemd/system/facts-ui.service"
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - restart facts-ui
+  tags:
+    - facts-ui_conf

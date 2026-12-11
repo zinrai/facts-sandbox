@@ -1,0 +1,13 @@
+[Unit]
+Description=facts-ui
+Documentation=https://github.com/zinrai/facts-ui
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/facts-ui -listen {{ facts_ui_conf.listen }} \
+    -inventory {{ facts_inventory_url }}
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target

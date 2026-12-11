@@ -1,0 +1,7 @@
+---
+- name: Ensure postgresql is installed
+  ansible.builtin.apt:
+    name: postgresql
+    state: present
+  tags:
+    - postgresql

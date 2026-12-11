@@ -1,0 +1,56 @@
+# The containers of the facts-sandbox, for github.com/zinrai/declxc
+#
+#   sudo declxc create  -f containers.yaml
+#   sudo declxc start   -f containers.yaml
+#   sudo declxc stop    -f containers.yaml
+#   sudo declxc destroy -f containers.yaml
+#
+# The services of the facts family, one a container, on facts0
+# (10.0.40.1/24) with static addresses. The hosts whose facts are kept are
+# not here: they are QEMU guests, as hostfacts reads a machine's hardware
+# and a container has its host's. declxc does not provision inside a
+# container; Ansible does that (see ansible/). The bridge is a host
+# prerequisite created with github.com/zinrai/netshed (network.yaml). SSH
+# access for Ansible is seeded into each rootfs with
+# github.com/zinrai/deb-rootfs while the containers are stopped.
+
+containers:
+  - name: dhcp
+    lxc_create_args: -t debian -- -r trixie -a amd64
+    networks:
+      - type: veth
+        interface: facts0
+        ipv4_address: 10.0.40.2/24
+        ipv4_gateway: 10.0.40.1
+
+  - name: postgresql
+    lxc_create_args: -t debian -- -r trixie -a amd64
+    networks:
+      - type: veth
+        interface: facts0
+        ipv4_address: 10.0.40.11/24
+        ipv4_gateway: 10.0.40.1
+
+  - name: facts-inventory
+    lxc_create_args: -t debian -- -r trixie -a amd64
+    networks:
+      - type: veth
+        interface: facts0
+        ipv4_address: 10.0.40.21/24
+        ipv4_gateway: 10.0.40.1
+
+  - name: facts-ui
+    lxc_create_args: -t debian -- -r trixie -a amd64
+    networks:
+      - type: veth
+        interface: facts0
+        ipv4_address: 10.0.40.31/24
+        ipv4_gateway: 10.0.40.1
+
+  - name: facts-trivy-sbom
+    lxc_create_args: -t debian -- -r trixie -a amd64
+    networks:
+      - type: veth
+        interface: facts0
+        ipv4_address: 10.0.40.41/24
+        ipv4_gateway: 10.0.40.1

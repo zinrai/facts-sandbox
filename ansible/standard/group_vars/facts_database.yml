@@ -1,0 +1,11 @@
+---
+# facts_database = the PostgreSQL that keeps the records, and what connects
+# to it: facts-inventory.
+facts_database:
+  host: "10.0.40.11"
+  name: "facts"
+  user: "facts"
+  # For the sandbox only, as the password of facts-inventory's
+  # docker-compose.yml is for development only: the bridge is not reached
+  # from outside the host. A deployment keeps its own where its secrets are.
+  password: "facts"

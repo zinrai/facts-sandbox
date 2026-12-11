@@ -1,0 +1,13 @@
+[Unit]
+Description=Send the records of hostfacts to facts-inventory once a day
+
+[Timer]
+# Once the timer starts too, at boot and when it is first enabled: a host
+# is in the inventory without waiting for the day to turn.
+OnActiveSec=10s
+OnCalendar=daily
+# No RandomizedDelaySec: these are two guests. A fleet sets one, so that
+# its hosts do not all send at midnight.
+
+[Install]
+WantedBy=timers.target

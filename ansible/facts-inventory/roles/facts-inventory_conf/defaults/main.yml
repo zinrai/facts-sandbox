@@ -1,0 +1,8 @@
+---
+facts_inventory_conf:
+  # The container's own address, not a loopback one behind a proxy as
+  # facts-inventory's README says to: the bridge is not reached from
+  # outside the host, and the sandbox has no proxy.
+  listen: "10.0.40.21:8080"
+  max_connections: 10
+  max_scans: 4

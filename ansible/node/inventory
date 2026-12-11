@@ -1,0 +1,9 @@
+[node]
+node-0 ansible_host=10.0.40.101
+node-1 ansible_host=10.0.40.102
+
+[node:vars]
+ansible_user=root
+
+[facts_inventory_client:children]
+node

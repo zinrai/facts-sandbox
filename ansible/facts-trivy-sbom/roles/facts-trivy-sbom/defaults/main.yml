@@ -1,0 +1,5 @@
+---
+# facts_trivy_sbom, not the role's name: Jinja reads a hyphen as a minus.
+facts_trivy_sbom:
+  version: "0.1.0"
+  url: "https://github.com/zinrai/facts-trivy-sbom/releases/download/v0.1.0/facts-trivy-sbom_0.1.0_amd64.deb"

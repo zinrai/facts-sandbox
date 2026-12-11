@@ -1,0 +1,5 @@
+[facts_trivy_sbom]
+facts-trivy-sbom ansible_host=10.0.40.41
+
+[facts_trivy_sbom:vars]
+ansible_user=root

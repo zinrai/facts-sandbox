@@ -1,0 +1,8 @@
+---
+- hosts: facts_ui
+  become: true
+  roles:
+    - apt_update
+    - ca-certificates
+    - facts-ui_conf
+    - facts-ui_enable

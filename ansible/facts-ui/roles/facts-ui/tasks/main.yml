@@ -1,0 +1,8 @@
+---
+# The package of the release, not of an apt repository: the facts family
+# has none.
+- name: Ensure facts-ui is installed
+  ansible.builtin.apt:
+    deb: "{{ facts_ui.url }}"
+  tags:
+    - facts-ui

@@ -1,0 +1,6 @@
+---
+apt_trivy_repository:
+  # .asc, not .gpg: the key is served armored, which apt reads as is from
+  # a .asc file, and fails to verify from a .gpg one.
+  keyring: "/usr/share/keyrings/trivy.asc"
+  key_url: "https://get.trivy.dev/deb/public.key"

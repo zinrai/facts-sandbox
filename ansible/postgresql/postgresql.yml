@@ -1,0 +1,9 @@
+---
+# Nothing here restarts PostgreSQL. Where it listens is read at its start
+# alone: README.md has whoever runs it restart it once, after this.
+- hosts: postgresql
+  become: true
+  roles:
+    - apt_update
+    - python3-psycopg2
+    - postgresql_conf

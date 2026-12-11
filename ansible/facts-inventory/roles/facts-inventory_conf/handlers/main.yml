@@ -1,0 +1,10 @@
+---
+# Restart: facts-inventory reads its flags at start only, and keeps
+# nothing a restart would lose: the records are in PostgreSQL.
+- name: restart facts-inventory
+  ansible.builtin.systemd:
+    name: facts-inventory
+    state: restarted
+    daemon_reload: true
+  tags:
+    - facts-inventory_conf

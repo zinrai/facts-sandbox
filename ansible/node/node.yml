@@ -1,0 +1,14 @@
+---
+# The hosts whose facts are kept. Each producer is installed, told to send
+# what it prints to facts-inventory, and scheduled: the facts family has
+# nothing that sends, and leaves how to whoever runs the hosts.
+- hosts: node
+  become: true
+  roles:
+    - apt_update
+    - ca-certificates
+    - curl
+    - hostfacts_conf
+    - hostfacts_enable
+    - hostfacts-dpkg_conf
+    - hostfacts-dpkg_enable

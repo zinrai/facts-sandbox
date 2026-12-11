@@ -1,0 +1,9 @@
+---
+# Restart: facts-ui reads its flags at start only, and keeps nothing.
+- name: restart facts-ui
+  ansible.builtin.systemd:
+    name: facts-ui
+    state: restarted
+    daemon_reload: true
+  tags:
+    - facts-ui_conf

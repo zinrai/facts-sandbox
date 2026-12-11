@@ -1,0 +1,7 @@
+---
+- name: Ensure python3-psycopg2 is installed
+  ansible.builtin.apt:
+    name: python3-psycopg2
+    state: present
+  tags:
+    - python3-psycopg2

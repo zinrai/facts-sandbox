@@ -1,0 +1,5 @@
+---
+# hostfacts_dpkg, not the role's name: Jinja reads a hyphen as a minus.
+hostfacts_dpkg:
+  version: "0.3.0"
+  url: "https://github.com/zinrai/hostfacts-dpkg/releases/download/v0.3.0/hostfacts-dpkg_0.3.0_amd64.deb"

@@ -1,0 +1,9 @@
+---
+- name: Ensure facts-inventory is enabled and started
+  ansible.builtin.systemd:
+    name: facts-inventory
+    enabled: true
+    state: started
+    daemon_reload: true
+  tags:
+    - facts-inventory_enable

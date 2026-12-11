@@ -1,0 +1,9 @@
+# static, not a pool: an address goes to the guests named here alone, and
+# a guest started with another MAC address gets none.
+dhcp-range={{ dnsmasq_conf.network }},static
+dhcp-option=option:router,{{ dnsmasq_conf.router }}
+# No DNS server named: dnsmasq names itself, and answers the guests from
+# the resolvers of its container.
+{% for host in dnsmasq_conf.hosts %}
+dhcp-host={{ host.mac }},{{ host.address }},{{ host.name }}
+{% endfor %}

@@ -1,0 +1,21 @@
+---
+- name: Ensure Trivy apt signing key is installed
+  ansible.builtin.get_url:
+    url: "{{ apt_trivy_repository.key_url }}"
+    dest: "{{ apt_trivy_repository.keyring }}"
+    mode: "0644"
+    force: false
+  tags:
+    - apt_trivy_repository
+
+# A template, not the apt_repository module: the module needs gpg on the
+# host, which apt itself does not.
+- name: Ensure Trivy apt repository is configured
+  ansible.builtin.template:
+    src: "etc/apt/sources.list.d/trivy.sources.j2"
+    dest: "/etc/apt/sources.list.d/trivy.sources"
+    owner: root
+    group: root
+    mode: "0644"
+  tags:
+    - apt_trivy_repository

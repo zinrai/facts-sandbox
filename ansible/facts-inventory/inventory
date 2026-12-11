@@ -1,0 +1,8 @@
+[facts_inventory]
+facts-inventory ansible_host=10.0.40.21
+
+[facts_inventory:vars]
+ansible_user=root
+
+[facts_database:children]
+facts_inventory

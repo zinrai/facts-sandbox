@@ -1,0 +1,11 @@
+---
+# Installed, and neither run: facts-trivy-sbom writes the SBOMs when it is
+# asked to, and does not run Trivy. See Verify in README.md.
+- hosts: facts_trivy_sbom
+  become: true
+  roles:
+    - apt_update
+    - ca-certificates
+    - facts-trivy-sbom
+    - apt_trivy_repository
+    - trivy

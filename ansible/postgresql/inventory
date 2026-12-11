@@ -1,0 +1,8 @@
+[postgresql]
+postgresql ansible_host=10.0.40.11
+
+[postgresql:vars]
+ansible_user=root
+
+[facts_database:children]
+postgresql

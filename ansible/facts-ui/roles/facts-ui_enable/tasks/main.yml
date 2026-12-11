@@ -1,0 +1,9 @@
+---
+- name: Ensure facts-ui is enabled and started
+  ansible.builtin.systemd:
+    name: facts-ui
+    enabled: true
+    state: started
+    daemon_reload: true
+  tags:
+    - facts-ui_enable

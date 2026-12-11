@@ -1,0 +1,9 @@
+---
+# Restart, not reload: dnsmasq reads its options at start only, and the
+# leases it gave are in a file a restart keeps.
+- name: restart dnsmasq
+  ansible.builtin.service:
+    name: dnsmasq
+    state: restarted
+  tags:
+    - dnsmasq

@@ -1,0 +1,64 @@
+---
+- name: Ensure the clients PostgreSQL lets in are set
+  ansible.builtin.template:
+    src: "etc/postgresql/pg_hba.facts-sandbox.conf.j2"
+    dest: "{{ postgresql_conf.hba_file }}"
+    owner: root
+    group: postgres
+    mode: "0640"
+  notify:
+    - reload postgresql
+  tags:
+    - postgresql_conf
+
+# The modules of community.postgresql, not psql through command: they tell
+# what is there from what is not, and a second run changes nothing. They
+# need python3-psycopg2 on the host. By su, not sudo: root becomes postgres
+# without one more package.
+#
+# ALTER SYSTEM, which postgresql_set runs, not a file beside
+# postgresql.conf: the path of that one has the major version of PostgreSQL
+# in it. Both settings are read at the start of PostgreSQL alone, and take
+# effect when whoever runs it restarts it.
+# ", " between the addresses, not ",": it is how PostgreSQL gives the list
+# back, and what the module compares with. Another spelling is set anew on
+# every run.
+- name: Ensure PostgreSQL listens on the network
+  community.postgresql.postgresql_set:
+    name: listen_addresses
+    value: "localhost, {{ facts_database.host }}"
+  become: true
+  become_method: ansible.builtin.su
+  become_user: postgres
+  tags:
+    - postgresql_conf
+
+- name: Ensure PostgreSQL reads those clients
+  community.postgresql.postgresql_set:
+    name: hba_file
+    value: "{{ postgresql_conf.hba_file }}"
+  become: true
+  become_method: ansible.builtin.su
+  become_user: postgres
+  tags:
+    - postgresql_conf
+
+- name: Ensure the user facts-inventory connects as exists
+  community.postgresql.postgresql_user:
+    name: "{{ facts_database.user }}"
+    password: "{{ facts_database.password }}"
+  become: true
+  become_method: ansible.builtin.su
+  become_user: postgres
+  tags:
+    - postgresql_conf
+
+- name: Ensure the database of the records exists
+  community.postgresql.postgresql_db:
+    name: "{{ facts_database.name }}"
+    owner: "{{ facts_database.user }}"
+  become: true
+  become_method: ansible.builtin.su
+  become_user: postgres
+  tags:
+    - postgresql_conf

@@ -1,0 +1,35 @@
+---
+- name: Ensure the directory of the database password exists
+  ansible.builtin.file:
+    path: "/etc/facts-inventory"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+  tags:
+    - facts-inventory_conf
+
+- name: Ensure the database password is where the unit reads it
+  ansible.builtin.template:
+    src: "etc/facts-inventory/pgpass.j2"
+    dest: "/etc/facts-inventory/pgpass"
+    owner: root
+    group: root
+    mode: "0600"
+  notify:
+    - restart facts-inventory
+  tags:
+    - facts-inventory_conf
+
+# The unit of facts-inventory's systemd/, with this deployment's flags.
+- name: Ensure facts-inventory systemd unit is installed
+  ansible.builtin.template:
+    src: "etc/systemd/system/facts-inventory.service.j2"
+    dest: "/etc/systemd/system/facts-inventory.service"
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - restart facts-inventory
+  tags:
+    - facts-inventory_conf

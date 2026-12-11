@@ -1,0 +1,10 @@
+---
+# The timer, not the service: the service runs when the timer says.
+- name: Ensure the timer of hostfacts-dpkg is enabled and started
+  ansible.builtin.systemd:
+    name: hostfacts-dpkg.timer
+    enabled: true
+    state: started
+    daemon_reload: true
+  tags:
+    - hostfacts-dpkg_enable

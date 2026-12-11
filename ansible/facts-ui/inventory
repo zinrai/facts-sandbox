@@ -1,0 +1,8 @@
+[facts_ui]
+facts-ui ansible_host=10.0.40.31
+
+[facts_ui:vars]
+ansible_user=root
+
+[facts_inventory_client:children]
+facts_ui

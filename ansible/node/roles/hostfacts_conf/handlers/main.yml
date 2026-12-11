@@ -1,0 +1,11 @@
+---
+# For either unit: systemd reads both anew, and the timer, started again,
+# runs the service ten seconds on. The service is not restarted by itself:
+# it is a run, not something that stays up.
+- name: restart hostfacts.timer
+  ansible.builtin.systemd:
+    name: hostfacts.timer
+    state: restarted
+    daemon_reload: true
+  tags:
+    - hostfacts_conf

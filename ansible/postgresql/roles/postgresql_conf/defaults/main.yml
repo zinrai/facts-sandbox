@@ -1,0 +1,8 @@
+---
+postgresql_conf:
+  # Its own file, not the pg_hba.conf the package makes: that one stays as
+  # generated, and what the sandbox lets in is read in one place.
+  hba_file: "/etc/postgresql/pg_hba.facts-sandbox.conf"
+  # facts-inventory, the one client.
+  clients:
+    - "10.0.40.21/32"

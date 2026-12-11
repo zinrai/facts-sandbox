@@ -1,0 +1,6 @@
+---
+facts_ui_conf:
+  # The container's own address, not a loopback one behind a proxy as
+  # facts-ui's README says to: the bridge is not reached from outside the
+  # host, and the sandbox has no proxy.
+  listen: "10.0.40.31:8081"

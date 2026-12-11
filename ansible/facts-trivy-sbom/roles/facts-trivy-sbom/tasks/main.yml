@@ -1,0 +1,8 @@
+---
+# The package of the release, not of an apt repository: the facts family
+# has none.
+- name: Ensure facts-trivy-sbom is installed
+  ansible.builtin.apt:
+    deb: "{{ facts_trivy_sbom.url }}"
+  tags:
+    - facts-trivy-sbom

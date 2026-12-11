@@ -1,0 +1,9 @@
+---
+# Reload, not restart: PostgreSQL reads whom it lets in anew on a reload,
+# and the connections that are open stay.
+- name: reload postgresql
+  ansible.builtin.service:
+    name: postgresql
+    state: reloaded
+  tags:
+    - postgresql

@@ -1,0 +1,5 @@
+---
+# facts_ui, not the role's name: Jinja reads a hyphen as a minus.
+facts_ui:
+  version: "0.1.0"
+  url: "https://github.com/zinrai/facts-ui/releases/download/v0.1.0/facts-ui_0.1.0_amd64.deb"
